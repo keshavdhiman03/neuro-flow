@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeuroFlow — Science-Engineered Focus & Functional Music</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              dark: '#080b12',
+              card: 'rgba(17, 24, 39, 0.72)',
+              border: 'rgba(255, 255, 255, 0.08)',
+              cyan: '#00f2fe',
+              purple: '#9d4edd',
+              emerald: '#10b981',
+              amber: '#f59e0b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #080b12;
+      color: #f8fafc;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    .glass-panel {
+      background: rgba(15, 22, 38, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .glass-panel-elevated {
+      background: rgba(22, 31, 54, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+    }
+
+    /* Range input styling */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.12);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #fff;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(0, 242, 254, 0.8);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.25);
+      background: #00f2fe;
+    }
+
+    /* Nature slider thumb variants */
+    .nature-slider-emerald::-webkit-slider-thumb {
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.8);
+    }
+    .nature-slider-emerald::-webkit-slider-thumb:hover {
+      background: #10b981;
+    }
+
+    /* Subtle pulse animation */
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.9; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.96); }
+    }
+    .pulse-glow {
+      animation: pulseGlow 2.5s infinite ease-in-out;
+    }
+
+    /* Progress bar transition */
+    .progress-bar-fill {
+      transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Custom thin scrollbar */
+    .scrollbar-none::-webkit-scrollbar {
+      display: none;
+    }
+    .scrollbar-none {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans relative">
+
+  <!-- Dynamic Aesthetic Backdrop -->
+  <div id="backdropBg" class="fixed inset-0 z-0 bg-cover bg-center transition-all duration-1000 brightness-[0.28] saturate-[1.3]" style="background-image: url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=1600&auto=format&fit=crop');"></div>
+  <div class="fixed inset-0 z-0 bg-gradient-to-t from-[#080b12] via-[#080b12]/80 to-[#080b12]/40 pointer-events-none"></div>
+
+  <!-- Header -->
+  <header class="relative z-20 flex items-center justify-between px-6 md:px-12 py-4 border-b border-white/[0.08] backdrop-blur-xl bg-[#080b12]/60">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-purple-600 flex items-center justify-center shadow-[0_0_20px_rgba(0,242,254,0.4)]">
+        <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+      </div>
+      <div>
+        <div class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">NeuroFlow</div>
+        <div class="text-[10px] uppercase tracking-widest text-cyan-400 font-semibold">Science &bull; Music &bull; Nature Soundscapes &bull; Phase Lock</div>
+      </div>
+    </div>
+
+    <!-- Right Header items -->
+    <div class="flex items-center gap-3">
+      <!-- Retake Assessment Pill -->
+      <button id="recalibrateBtn" class="flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.1] text-slate-300 transition-all">
+        <svg class="w-3.5 h-3.5 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+        <span>Re-Calibrate State</span>
+      </button>
+
+      <!-- Zen Mode button -->
+      <button id="zenModeBtn" title="Distraction-Free Zen Mode" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.1] text-slate-300 transition-all flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        <span class="hidden sm:inline">Zen Mode</span>
+      </button>
+
+      <!-- Live Neural Entrainment Badge -->
+      <div class="flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
+        <div class="w-2 h-2 rounded-full bg-emerald-400 pulse-glow"></div>
+        <span id="sessionStatusBadge">Profile Calibrated</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================= -->
+  <!-- SCIENTIFIC ASSESSMENT MODAL (BRAIN.FM STYLE DIAGNOSTIC ONBOARDING) -->
+  <!-- ========================================================================= -->
+  <div id="quizModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-2xl transition-opacity duration-300">
+    <div class="glass-panel-elevated w-full max-w-2xl rounded-2xl p-6 md:p-8 shadow-2xl relative overflow-hidden flex flex-col max-h-[90vh] overflow-y-auto">
+      
+      <!-- Top Step Progress -->
+      <div class="flex items-center justify-between mb-6">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-mono font-bold text-cyan-400 uppercase tracking-wider">Neural Diagnostic</span>
+          <span class="text-xs text-slate-500">&bull; Step <span id="quizStepNumber">1</span> of 4</span>
+        </div>
+        <button id="quizSkipBtn" class="text-xs text-slate-400 hover:text-white underline transition-colors">Use Default (Deep Work)</button>
+      </div>
+
+      <!-- Progress Line -->
+      <div class="w-full h-1 bg-white/[0.08] rounded-full overflow-hidden mb-6">
+        <div id="quizProgressBar" class="h-full bg-gradient-to-r from-cyan-400 via-purple-500 to-emerald-400 progress-bar-fill" style="width: 25%;"></div>
+      </div>
+
+      <!-- Step 1: Target Mental Goal -->
+      <div id="quizStep1" class="quiz-step flex flex-col gap-4">
+        <div>
+          <h2 class="text-xl md:text-2xl font-bold text-white mb-1">What is your primary mental goal right now?</h2>
+          <p class="text-xs md:text-sm text-slate-400">Your answer calculates the exact target brainwave band (Beta, Alpha, or Theta).</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-2">
+          <button data-goal="focus" data-band="15Hz Beta" class="quiz-option p-4 rounded-xl text-left border border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.08] hover:border-cyan-400/50 transition-all flex items-start gap-3.5 group">
+            <span class="text-2xl p-2 rounded-lg bg-cyan-500/10 text-cyan-400">⚡</span>
+            <div>
+              <div class="font-bold text-sm text-white group-hover:text-cyan-400 transition-colors">Deep Coding & Math</div>
+              <div class="text-xs text-slate-400 mt-0.5">High cognitive load, eliminates distraction, locks focus.</div>
+            </div>
+          </button>
+          <button data-goal="flow" data-band="10Hz Alpha" class="quiz-option p-4 rounded-xl text-left border border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.08] hover:border-purple-400/50 transition-all flex items-start gap-3.5 group">
+            <span class="text-2xl p-2 rounded-lg bg-purple-500/10 text-purple-400">🌊</span>
+            <div>
+              <div class="font-bold text-sm text-white group-hover:text-purple-400 transition-colors">Writing & Creative Flow</div>
+              <div class="text-xs text-slate-400 mt-0.5">Relaxed alertness for prose, ideation, and design.</div>
+            </div>
+          </button>
+          <button data-goal="adhd" data-band="14Hz SMR" class="quiz-option p-4 rounded-xl text-left border border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.08] hover:border-amber-400/50 transition-all flex items-start gap-3.5 group">
+            <span class="text-2xl p-2 rounded-lg bg-amber-500/10 text-amber-400">🛡️</span>
+            <div>
+              <div class="font-bold text-sm text-white group-hover:text-amber-400 transition-colors">ADHD Distraction Shield</div>
+              <div class="text-xs text-slate-400 mt-0.5">Scattered mind, phone checking, heavy acoustic blanket.</div>
+            </div>
+          </button>
+          <button data-goal="sleep" data-band="3Hz Delta" class="quiz-option p-4 rounded-xl text-left border border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.08] hover:border-blue-400/50 transition-all flex items-start gap-3.5 group">
+            <span class="text-2xl p-2 rounded-lg bg-blue-500/10 text-blue-400">🌙</span>
+            <div>
+              <div class="font-bold text-sm text-white group-hover:text-blue-400 transition-colors">Unwind, Relax & Sleep</div>
+              <div class="text-xs text-slate-400 mt-0.5">Slow heart rate, dissolve anxiety, drift off naturally.</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Current Energy & Mental Friction -->
+      <div id="quizStep2" class="quiz-step hidden flex flex-col gap-4">
+        <div>
+          <h2 class="text-xl md:text-2xl font-bold text-white mb-1">What is your current mental state?</h2>
+          <p class="text-xs md:text-sm text-slate-400">Determines the required rhythmic amplitude modulation depth.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-2">
+          <button data-state="scattered" class="quiz-option p-4 rounded-xl text-left border border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.08] hover:border-cyan-400/50 transition-all flex items-start gap-3.5 group">
+            <span class="text-2xl p-2 rounded-lg bg-red-500/10 text-red-400">🌪️</span>
+            <div>
+              <div class="font-bold text-sm text-white group-hover:text-red-400 transition-colors">Scattered / Brain Fog</div>
+              <div class="text-xs text-slate-400 mt-0.5">Struggling to begin, low mental energy.</div>
+            </div>
+          </button>
+          <button data-state="stressed" class="quiz-option p-4 rounded-xl text-left border border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.08] hover:border-purple-400/50 transition-all flex items-start gap-3.5 group">
+            <span class="text-2xl p-2 rounded-lg bg-amber-500/10 text-amber-400">⚡</span>
+            <div>
+              <div class="font-bold text-sm text-white group-hover:text-amber-400 transition-colors">Overwhelmed & Racing Thoughts</div>
+              <div class="text-xs text-slate-400 mt-0.5">Need a calming presence to steady the mind.</div>
+            </div>
+          </button>
+          <button data-state="neutral" class="quiz-option p-4 rounded-xl text-left border border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.08] hover:border-emerald-400/50 transition-all flex items-start gap-3.5 group">
+            <span class="text-2xl p-2 rounded-lg bg-emerald-500/10 text-emerald-400">🧘</span>
+            <div>
+              <div class="font-bold text-sm text-white group-hover:text-emerald-400 transition-colors">Neutral & Ready</div>
+              <div class="text-xs text-slate-400 mt-0.5">Normal baseline energy, ready to dive in.</div>
+            </div>
+          </button>
+          <button data-state="peak" class="quiz-option p-4 rounded-xl text-left border border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.08] hover:border-cyan-400/50 transition-all flex items-start gap-3.5 group">
+            <span class="text-2xl p-2 rounded-lg bg-cyan-500/10 text-cyan-400">🚀</span>
+            <div>
+              <div class="font-bold text-sm text-white group-hover:text-cyan-400 transition-colors">Pumped / In the Zone</div>
+              <div class="text-xs text-slate-400 mt-0.5">High motivation, seeking sustained peak velocity.</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 3: Auditory Environment & Distractions -->
+      <div id="quizStep3" class="quiz-step hidden flex flex-col gap-4">
+        <div>
+          <h2 class="text-xl md:text-2xl font-bold text-white mb-1">What is your current acoustic environment?</h2>
+          <p class="text-xs md:text-sm text-slate-400">Calibrates the ADHD Brown Noise & Nature masking layers.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-2">
+          <button data-env="noisy" class="quiz-option p-4 rounded-xl text-left border border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.08] hover:border-cyan-400/50 transition-all flex items-start gap-3.5 group">
+            <span class="text-2xl p-2 rounded-lg bg-cyan-500/10 text-cyan-400">☕</span>
+            <div>
+              <div class="font-bold text-sm text-white group-hover:text-cyan-400 transition-colors">Noisy / Open Office / Cafe</div>
+              <div class="text-xs text-slate-400 mt-0.5">High background chatter (requires heavy noise blanket).</div>
+            </div>
+          </button>
+          <button data-env="quiet" class="quiz-option p-4 rounded-xl text-left border border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.08] hover:border-purple-400/50 transition-all flex items-start gap-3.5 group">
+            <span class="text-2xl p-2 rounded-lg bg-purple-500/10 text-purple-400">🤫</span>
+            <div>
+              <div class="font-bold text-sm text-white group-hover:text-purple-400 transition-colors">Quiet Room / Bedroom</div>
+              <div class="text-xs text-slate-400 mt-0.5">Low ambient sound (needs gentle, clean acoustic blend).</div>
+            </div>
+          </button>
+          <button data-env="nature" class="quiz-option p-4 rounded-xl text-left border border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.08] hover:border-emerald-400/50 transition-all flex items-start gap-3.5 group col-span-1 md:col-span-2">
+            <span class="text-2xl p-2 rounded-lg bg-emerald-500/10 text-emerald-400">🌲</span>
+            <div>
+              <div class="font-bold text-sm text-white group-hover:text-emerald-400 transition-colors">Nature Sanctuary Soundscape</div>
+              <div class="text-xs text-slate-400 mt-0.5">Organic birdsong, pine wind, rain & mountain stream layers.</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 4: Music & Sound Profile Preference -->
+      <div id="quizStep4" class="quiz-step hidden flex flex-col gap-4">
+        <div>
+          <h2 class="text-xl md:text-2xl font-bold text-white mb-1">Select your preferred audio style:</h2>
+          <p class="text-xs md:text-sm text-slate-400">Pick the functional stream or nature soundscape you enjoy most.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-2">
+          <button data-music="lofi" class="quiz-option p-4 rounded-xl text-left border border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.08] hover:border-cyan-400/50 transition-all flex items-start gap-3.5 group">
+            <span class="text-2xl p-2 rounded-lg bg-cyan-500/10 text-cyan-400">☕</span>
+            <div>
+              <div class="font-bold text-sm text-white group-hover:text-cyan-400 transition-colors">Lo-Fi Study Beats</div>
+              <div class="text-xs text-slate-400 mt-0.5">Cozy jazz chords, Rhodes piano, soft hip-hop drums.</div>
+            </div>
+          </button>
+          <button data-music="nature" class="quiz-option p-4 rounded-xl text-left border border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.08] hover:border-emerald-400/50 transition-all flex items-start gap-3.5 group">
+            <span class="text-2xl p-2 rounded-lg bg-emerald-500/10 text-emerald-400">🌲</span>
+            <div>
+              <div class="font-bold text-sm text-white group-hover:text-emerald-400 transition-colors">Forest & Nature Sanctuary</div>
+              <div class="text-xs text-slate-400 mt-0.5">Wild birds, forest breeze, stream & 10Hz Alpha flow.</div>
+            </div>
+          </button>
+          <button data-music="piano" class="quiz-option p-4 rounded-xl text-left border border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.08] hover:border-purple-400/50 transition-all flex items-start gap-3.5 group">
+            <span class="text-2xl p-2 rounded-lg bg-purple-500/10 text-purple-400">🎹</span>
+            <div>
+              <div class="font-bold text-sm text-white group-hover:text-purple-400 transition-colors">Peaceful Classical Piano</div>
+              <div class="text-xs text-slate-400 mt-0.5">Solo acoustic piano & orchestral strings.</div>
+            </div>
+          </button>
+          <button data-music="vaporwave" class="quiz-option p-4 rounded-xl text-left border border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.08] hover:border-pink-400/50 transition-all flex items-start gap-3.5 group">
+            <span class="text-2xl p-2 rounded-lg bg-pink-500/10 text-pink-400">🌆</span>
+            <div>
+              <div class="font-bold text-sm text-white group-hover:text-pink-400 transition-colors">Midnight Synthwave</div>
+              <div class="text-xs text-slate-400 mt-0.5">Dreamy retrowave synths for late-night flow.</div>
+            </div>
+          </button>
+          <button data-music="ambient" class="quiz-option p-4 rounded-xl text-left border border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.08] hover:border-sky-400/50 transition-all flex items-start gap-3.5 group col-span-1 md:col-span-2">
+            <span class="text-2xl p-2 rounded-lg bg-sky-500/10 text-sky-400">🌌</span>
+            <div>
+              <div class="font-bold text-sm text-white group-hover:text-sky-400 transition-colors">Deep Zen Drone</div>
+              <div class="text-xs text-slate-400 mt-0.5">Zero beat, floating cloud-like meditation sound.</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 5: High-Tech Neural Calibration Screen -->
+      <div id="quizCalibrating" class="quiz-step hidden flex flex-col items-center justify-center py-10 gap-6 text-center">
+        <div class="relative w-24 h-24">
+          <div class="absolute inset-0 rounded-full border-2 border-cyan-400/20 border-t-cyan-400 animate-spin"></div>
+          <div class="absolute inset-2 rounded-full border-2 border-purple-400/20 border-b-purple-400 animate-spin" style="animation-direction: reverse; animation-duration: 1.5s;"></div>
+          <div class="absolute inset-0 flex items-center justify-center font-mono font-bold text-cyan-400 text-sm" id="calcPercent">0%</div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <h3 class="text-lg font-bold text-white tracking-wide" id="calcStatusText">Scanning Neural Diagnostic Matrix...</h3>
+          <p class="text-xs font-mono text-slate-400" id="calcDetails">Calibrating acoustic phase lock frequency...</p>
+        </div>
+
+        <!-- Terminal diagnostic logs -->
+        <div class="w-full max-w-md bg-black/60 border border-white/[0.08] rounded-lg p-3 text-left font-mono text-[11px] text-slate-400 space-y-1">
+          <div id="diag1" class="text-cyan-400/80">❯ Assessing cognitive load target...</div>
+          <div id="diag2" class="opacity-0 transition-opacity duration-300">❯ Calculating Sub-Bass Phase Lock: <span id="diagBand" class="text-cyan-400 font-bold">15 Hz Beta</span></div>
+          <div id="diag3" class="opacity-0 transition-opacity duration-300">❯ ADHD & Nature Layers calibrated: <span id="diagMask" class="text-emerald-400 font-bold">Forest & Masking Active</span></div>
+          <div id="diag4" class="opacity-0 transition-opacity duration-300 text-emerald-400 font-semibold">✔ Acoustic profile harmonized with soundscape engine.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MAIN APPLICATION DASHBOARD -->
+  <!-- ========================================================================= -->
+  <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto p-4 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- LEFT COLUMN: Prescription Card, Station Player & Real-time EEG (8 Cols) -->
+    <div class="lg:col-span-8 flex flex-col gap-6">
+      
+      <!-- Scientific Prescription Banner -->
+      <section class="glass-panel rounded-2xl p-4 md:p-5 flex flex-wrap items-center justify-between gap-4 border-l-4 border-l-cyan-400">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-xl">
+            🧠
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-mono text-cyan-400 font-semibold uppercase tracking-wider" id="prescribedBand">15.0 Hz Beta Wave</span>
+              <span class="px-2 py-0.5 rounded text-[10px] bg-white/[0.08] text-slate-300 font-mono">Neural Phase Lock</span>
+            </div>
+            <div class="text-sm md:text-base font-bold text-white" id="prescribedTitle">Active Cognitive Performance Mode</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4 text-xs font-mono text-slate-400">
+          <div>
+            <span class="text-slate-500 block text-[10px] uppercase">Nature Layers</span>
+            <span class="text-emerald-400 font-bold" id="prescribedNatureVal">Forest & Breeze</span>
+          </div>
+          <div class="h-6 w-px bg-white/[0.1]"></div>
+          <div>
+            <span class="text-slate-500 block text-[10px] uppercase">Primary Stream</span>
+            <span class="text-cyan-400 font-bold" id="prescribedStreamVal">Lo-Fi Chill</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Station Player & Multi-Track Wave Visualizer -->
+      <section class="glass-panel rounded-2xl p-6 flex flex-col gap-5 relative overflow-hidden">
+        
+        <!-- Live EEG Frequency Simulation Canvas -->
+        <div class="relative w-full rounded-xl bg-black/40 border border-white/[0.08] p-3 overflow-hidden">
+          <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 mb-2 px-1">
+            <span class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-cyan-400 pulse-glow"></span>
+              <span>Real-Time Neural Phase Frequency</span>
+            </span>
+            <span class="text-cyan-400 font-bold" id="canvasBandHz">15.0 Hz</span>
+          </div>
+          <canvas id="visualizerCanvas" class="w-full h-24 md:h-28 block"></canvas>
+        </div>
+
+        <!-- Now Playing Station Header & Master Play Control -->
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4 pt-1">
+          <div class="text-center md:text-left">
+            <div class="text-xl md:text-2xl font-extrabold text-white" id="nowPlayingTitle">Lo-Fi Study Beats</div>
+            <div class="text-xs font-mono text-cyan-400 mt-0.5" id="nowPlayingSubtitle">Channel 1 &bull; Lossless Stream + Procedural Nature Suite Active</div>
+          </div>
+
+          <!-- Big Play / Pause Button -->
+          <div class="flex items-center gap-3">
+            <button id="masterPlayBtn" class="w-16 h-16 rounded-full bg-gradient-to-br from-cyan-400 via-blue-500 to-purple-600 flex items-center justify-center text-white shadow-[0_0_30px_rgba(0,242,254,0.45)] hover:scale-105 active:scale-95 transition-all">
+              <svg id="masterPlayIcon" class="w-7 h-7 fill-white translate-x-0.5" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- 5 Fast-Switch Channels -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5 pt-2">
+          <button data-channel="lofi" class="channel-pill active p-2.5 rounded-xl border border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.08] text-left transition-all">
+            <div class="text-xs font-bold text-white flex items-center gap-1.5"><span>☕</span> Lo-Fi Beats</div>
+            <div class="text-[10px] text-slate-400 font-mono mt-0.5">15Hz Focus</div>
+          </button>
+          <button data-channel="nature" class="channel-pill p-2.5 rounded-xl border border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.08] text-left transition-all">
+            <div class="text-xs font-bold text-emerald-300 flex items-center gap-1.5"><span>🌲</span> Nature Sanct.</div>
+            <div class="text-[10px] text-slate-400 font-mono mt-0.5">10Hz Flow</div>
+          </button>
+          <button data-channel="piano" class="channel-pill p-2.5 rounded-xl border border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.08] text-left transition-all">
+            <div class="text-xs font-bold text-white flex items-center gap-1.5"><span>🎹</span> Piano Calm</div>
+            <div class="text-[10px] text-slate-400 font-mono mt-0.5">10Hz Flow</div>
+          </button>
+          <button data-channel="vaporwave" class="channel-pill p-2.5 rounded-xl border border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.08] text-left transition-all">
+            <div class="text-xs font-bold text-white flex items-center gap-1.5"><span>🌆</span> Synthwave</div>
+            <div class="text-[10px] text-slate-400 font-mono mt-0.5">14Hz Nocturnal</div>
+          </button>
+          <button data-channel="ambient" class="channel-pill p-2.5 rounded-xl border border-white/[0.08] bg-white/[0.03] hover:bg-white/[0.08] text-left transition-all">
+            <div class="text-xs font-bold text-white flex items-center gap-1.5"><span>🌌</span> Deep Drone</div>
+            <div class="text-[10px] text-slate-400 font-mono mt-0.5">3Hz Sleep</div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Multi-Track Acoustic Mixer (Core Neural & Stream) -->
+      <section class="glass-panel rounded-2xl p-6 flex flex-col gap-4">
+        <div class="flex items-center justify-between pb-2 border-b border-white/[0.08]">
+          <div class="flex items-center gap-2 font-bold text-sm text-white">
+            <svg class="w-4 h-4 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+            <span>Core Acoustic Mixer</span>
+          </div>
+          <button id="resetMixerBtn" class="text-xs text-cyan-400 hover:underline">Reset Core Mix</button>
+        </div>
+
+        <div class="space-y-4 pt-1">
+          <!-- 1. Music Volume -->
+          <div class="grid grid-cols-[30px_1fr_45px] items-center gap-3">
+            <span class="text-lg text-center">🎵</span>
+            <div class="flex flex-col gap-1">
+              <div class="flex justify-between text-xs font-semibold">
+                <span class="text-white">Primary Music Stream</span>
+                <span class="text-slate-400 font-normal">Curated live functional audio</span>
+              </div>
+              <input type="range" id="volMusic" min="0" max="100" value="85">
+            </div>
+            <span class="text-xs font-mono text-slate-400 text-right" id="valMusic">85%</span>
+          </div>
+
+          <!-- 2. Sub-Bass Binaural Bed -->
+          <div class="grid grid-cols-[30px_1fr_45px] items-center gap-3">
+            <span class="text-lg text-center">🧠</span>
+            <div class="flex flex-col gap-1">
+              <div class="flex justify-between text-xs font-semibold">
+                <span class="text-cyan-400">Sub-Bass Neural Entrainment</span>
+                <span class="text-slate-400 font-normal" id="binauralBandText">Warm 15Hz Beta (Deep sub-bass)</span>
+              </div>
+              <input type="range" id="volBinaural" min="0" max="100" value="30">
+            </div>
+            <span class="text-xs font-mono text-slate-400 text-right" id="valBinaural">30%</span>
+          </div>
+
+          <!-- 3. ADHD Brown Noise Blanket -->
+          <div class="grid grid-cols-[30px_1fr_45px] items-center gap-3">
+            <span class="text-lg text-center">🪐</span>
+            <div class="flex flex-col gap-1">
+              <div class="flex justify-between text-xs font-semibold">
+                <span class="text-amber-400">ADHD Brown Noise Blanket</span>
+                <span class="text-slate-400 font-normal">Deep cognitive masking</span>
+              </div>
+              <input type="range" id="volBrown" min="0" max="100" value="45">
+            </div>
+            <span class="text-xs font-mono text-slate-400 text-right" id="valBrown">45%</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- NATURE SOUNDSCAPES & WILDLIFE VOICES SUITE -->
+      <!-- ================================================================= -->
+      <section class="glass-panel rounded-2xl p-6 flex flex-col gap-5 border border-emerald-500/20 shadow-[0_4px_30px_rgba(16,185,129,0.06)] relative overflow-hidden">
+        
+        <!-- Header & Quick Mode -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/[0.08]">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl shadow-[0_0_15px_rgba(16,185,129,0.25)]">
+              🌿
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-base font-bold text-white">Nature Voices & Organic Soundscapes</span>
+                <span class="px-2 py-0.5 rounded text-[10px] bg-emerald-500/10 text-emerald-400 font-mono border border-emerald-500/20">Synthesized 100% Offline</span>
+              </div>
+              <div class="text-xs text-slate-400">Synthesized living rain, gusting wind, wild birds, ocean waves, stream & campfire</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <!-- Pure Nature Toggle Pill -->
+            <button id="pureNatureBtn" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20 transition-all">
+              <span>🍃</span>
+              <span id="pureNatureText">Pure Nature Mode</span>
+            </button>
+            <button id="muteAllNatureBtn" class="px-3 py-1.5 rounded-full text-xs font-medium border border-white/[0.08] bg-white/[0.03] text-slate-400 hover:text-white hover:bg-white/[0.08] transition-all" title="Mute all nature layers">
+              Mute All Nature
+            </button>
+          </div>
+        </div>
+
+        <!-- Presets Ribbon -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+          <span class="text-[11px] font-mono text-slate-400 shrink-0 uppercase tracking-wider flex items-center gap-1">
+            <span>✨</span> Presets:
+          </span>
+          <button data-nature-preset="forest" class="nature-preset-btn px-3 py-1 rounded-lg text-xs font-medium bg-white/[0.04] hover:bg-emerald-500/20 hover:border-emerald-500/40 border border-white/[0.08] text-slate-300 transition-all shrink-0">🌲 Forest & Birds</button>
+          <button data-nature-preset="rainstorm" class="nature-preset-btn px-3 py-1 rounded-lg text-xs font-medium bg-white/[0.04] hover:bg-cyan-500/20 hover:border-cyan-500/40 border border-white/[0.08] text-slate-300 transition-all shrink-0">⛈️ Thunderstorm</button>
+          <button data-nature-preset="ocean" class="nature-preset-btn px-3 py-1 rounded-lg text-xs font-medium bg-white/[0.04] hover:bg-blue-500/20 hover:border-blue-500/40 border border-white/[0.08] text-slate-300 transition-all shrink-0">🌊 Ocean Coast</button>
+          <button data-nature-preset="river" class="nature-preset-btn px-3 py-1 rounded-lg text-xs font-medium bg-white/[0.04] hover:bg-teal-500/20 hover:border-teal-500/40 border border-white/[0.08] text-slate-300 transition-all shrink-0">🏞️ Mountain Brook</button>
+          <button data-nature-preset="campfire" class="nature-preset-btn px-3 py-1 rounded-lg text-xs font-medium bg-white/[0.04] hover:bg-amber-500/20 hover:border-amber-500/40 border border-white/[0.08] text-slate-300 transition-all shrink-0">🔥 Night Campfire</button>
+          <button data-nature-preset="breeze" class="nature-preset-btn px-3 py-1 rounded-lg text-xs font-medium bg-white/[0.04] hover:bg-sky-500/20 hover:border-sky-500/40 border border-white/[0.08] text-slate-300 transition-all shrink-0">💨 Pine Wind</button>
+        </div>
+
+        <!-- 8 Sound Layers Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 pt-1">
+          
+          <!-- 1. Rain -->
+          <div class="p-3.5 rounded-xl border border-white/[0.08] bg-black/30 flex flex-col gap-2 transition-all hover:border-cyan-500/30">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="text-xl">🌧️</span>
+                <div>
+                  <div class="text-xs font-bold text-white">Rainfall & Drizzle</div>
+                  <div class="text-[10px] text-slate-400">Pattering raindrops on glass & leaves</div>
+                </div>
+              </div>
+              <span class="text-xs font-mono text-cyan-400 font-semibold" id="valRain">35%</span>
+            </div>
+            <input type="range" id="volRain" min="0" max="100" value="35" class="nature-slider-emerald">
+          </div>
+
+          <!-- 2. Thunder -->
+          <div class="p-3.5 rounded-xl border border-white/[0.08] bg-black/30 flex flex-col gap-2 transition-all hover:border-purple-500/30">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="text-xl">⛈️</span>
+                <div>
+                  <div class="text-xs font-bold text-white flex items-center gap-2">
+                    <span>Distant Thunder</span>
+                    <button id="triggerThunderBtn" class="text-[9px] px-1.5 py-0.5 rounded bg-purple-500/20 hover:bg-purple-500/40 text-purple-300 border border-purple-500/30 transition-all">⚡ Rumble</button>
+                  </div>
+                  <div class="text-[10px] text-slate-400">Sub-bass rolling acoustic rumble</div>
+                </div>
+              </div>
+              <span class="text-xs font-mono text-purple-400 font-semibold" id="valThunder">0%</span>
+            </div>
+            <input type="range" id="volThunder" min="0" max="100" value="0" class="nature-slider-emerald">
+          </div>
+
+          <!-- 3. Wind -->
+          <div class="p-3.5 rounded-xl border border-white/[0.08] bg-black/30 flex flex-col gap-2 transition-all hover:border-sky-500/30">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="text-xl">💨</span>
+                <div>
+                  <div class="text-xs font-bold text-white">Forest Wind & Breeze</div>
+                  <div class="text-[10px] text-slate-400">Dynamic gusts rustling through pines</div>
+                </div>
+              </div>
+              <span class="text-xs font-mono text-sky-400 font-semibold" id="valWind">40%</span>
+            </div>
+            <input type="range" id="volWind" min="0" max="100" value="40" class="nature-slider-emerald">
+          </div>
+
+          <!-- 4. Ocean Waves -->
+          <div class="p-3.5 rounded-xl border border-white/[0.08] bg-black/30 flex flex-col gap-2 transition-all hover:border-blue-500/30">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="text-xl">🌊</span>
+                <div>
+                  <div class="text-xs font-bold text-white">Ocean Waves & Surf</div>
+                  <div class="text-[10px] text-slate-400">Rhythmic swells & crashing foam</div>
+                </div>
+              </div>
+              <span class="text-xs font-mono text-blue-400 font-semibold" id="valOcean">0%</span>
+            </div>
+            <input type="range" id="volOcean" min="0" max="100" value="0" class="nature-slider-emerald">
+          </div>
+
+          <!-- 5. Birds & Nature Voices -->
+          <div class="p-3.5 rounded-xl border border-emerald-500/30 bg-emerald-500/[0.04] flex flex-col gap-2 transition-all hover:border-emerald-400/50">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="text-xl">🐦</span>
+                <div>
+                  <div class="text-xs font-bold text-emerald-300 flex items-center gap-1.5">
+                    <span>Forest Birds & Wildlife</span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-glow"></span>
+                  </div>
+                  <div class="text-[10px] text-slate-400">Living avian chirps & spatial calls</div>
+                </div>
+              </div>
+              <span class="text-xs font-mono text-emerald-400 font-semibold" id="valBirds">50%</span>
+            </div>
+            <input type="range" id="volBirds" min="0" max="100" value="50" class="nature-slider-emerald">
+          </div>
+
+          <!-- 6. Babbling Brook -->
+          <div class="p-3.5 rounded-xl border border-white/[0.08] bg-black/30 flex flex-col gap-2 transition-all hover:border-teal-500/30">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="text-xl">🏞️</span>
+                <div>
+                  <div class="text-xs font-bold text-white">Babbling Mountain Brook</div>
+                  <div class="text-[10px] text-slate-400">Trickling water over river stones</div>
+                </div>
+              </div>
+              <span class="text-xs font-mono text-teal-400 font-semibold" id="valStream">45%</span>
+            </div>
+            <input type="range" id="volStream" min="0" max="100" value="45" class="nature-slider-emerald">
+          </div>
+
+          <!-- 7. Night Crickets -->
+          <div class="p-3.5 rounded-xl border border-white/[0.08] bg-black/30 flex flex-col gap-2 transition-all hover:border-lime-500/30">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="text-xl">🦗</span>
+                <div>
+                  <div class="text-xs font-bold text-white">Night Forest Crickets</div>
+                  <div class="text-[10px] text-slate-400">Tranquil summer evening insect trill</div>
+                </div>
+              </div>
+              <span class="text-xs font-mono text-lime-400 font-semibold" id="valCrickets">0%</span>
+            </div>
+            <input type="range" id="volCrickets" min="0" max="100" value="0" class="nature-slider-emerald">
+          </div>
+
+          <!-- 8. Campfire Crackle -->
+          <div class="p-3.5 rounded-xl border border-white/[0.08] bg-black/30 flex flex-col gap-2 transition-all hover:border-amber-500/30">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="text-xl">🔥</span>
+                <div>
+                  <div class="text-xs font-bold text-white">Campfire & Wood Crackle</div>
+                  <div class="text-[10px] text-slate-400">Spitting embers & warm pine snaps</div>
+                </div>
+              </div>
+              <span class="text-xs font-mono text-amber-400 font-semibold" id="valFire">0%</span>
+            </div>
+            <input type="range" id="volFire" min="0" max="100" value="0" class="nature-slider-emerald">
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+
+    <!-- RIGHT COLUMN: Focus Session Timer, Atmosphere & Science (4 Cols) -->
+    <div class="lg:col-span-4 flex flex-col gap-6">
+      
+      <!-- Focus Session Timer (Pomodoro) -->
+      <section class="glass-panel rounded-2xl p-6 flex flex-col items-center text-center gap-4">
+        <div class="flex items-center gap-2 text-sm font-bold text-white">
+          <svg class="w-4 h-4 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Focus Session Timer</span>
+        </div>
+
+        <div class="font-mono text-5xl font-extrabold text-white tracking-tight my-1 drop-shadow-[0_0_25px_rgba(0,242,254,0.35)]" id="timerDisplay">
+          25:00
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-2">
+          <button data-mins="25" class="timer-pill active px-3 py-1 rounded-full text-xs font-semibold border border-white/[0.08] bg-purple-600 text-white transition-all">25m Sprint</button>
+          <button data-mins="45" class="timer-pill px-3 py-1 rounded-full text-xs font-semibold border border-white/[0.08] bg-white/[0.05] text-slate-300 hover:bg-white/[0.1] transition-all">45m Deep</button>
+          <button data-mins="90" class="timer-pill px-3 py-1 rounded-full text-xs font-semibold border border-white/[0.08] bg-white/[0.05] text-slate-300 hover:bg-white/[0.1] transition-all">90m Ultra</button>
+          <button data-mins="5" class="timer-pill px-3 py-1 rounded-full text-xs font-semibold border border-white/[0.08] bg-white/[0.05] text-slate-300 hover:bg-white/[0.1] transition-all">5m Break</button>
+          <button data-mins="0" class="timer-pill px-3 py-1 rounded-full text-xs font-semibold border border-white/[0.08] bg-white/[0.05] text-slate-300 hover:bg-white/[0.1] transition-all">∞ Free</button>
+        </div>
+
+        <div class="flex gap-2 w-full mt-2">
+          <button id="timerToggleBtn" class="flex-1 py-2.5 rounded-xl font-bold text-xs bg-white/[0.1] hover:bg-white/[0.18] border border-white/[0.1] text-white transition-all flex items-center justify-center gap-1.5">
+            <span id="timerBtnText">Start Session</span>
+          </button>
+          <button id="timerResetBtn" class="px-4 py-2.5 rounded-xl font-bold text-xs border border-white/[0.08] text-slate-400 hover:text-red-400 transition-all">
+            Reset
+          </button>
+        </div>
+      </section>
+
+      <!-- Atmosphere Themes (Expanded with Nature Sceneries) -->
+      <section class="glass-panel rounded-2xl p-5 flex flex-col gap-3">
+        <div class="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
+          <span>🎨</span> Visual Atmosphere
+        </div>
+        <div class="grid grid-cols-4 gap-2">
+          <button data-theme="cafe" class="theme-btn active p-2 rounded-xl border border-cyan-400 bg-cyan-500/10 text-white text-xs font-bold text-center transition-all">☕ Cafe</button>
+          <button data-theme="forest" class="theme-btn p-2 rounded-xl border border-white/[0.08] bg-white/[0.03] text-slate-400 hover:text-white text-xs font-bold text-center transition-all">🌲 Forest</button>
+          <button data-theme="rain" class="theme-btn p-2 rounded-xl border border-white/[0.08] bg-white/[0.03] text-slate-400 hover:text-white text-xs font-bold text-center transition-all">🌧️ Rain</button>
+          <button data-theme="ocean" class="theme-btn p-2 rounded-xl border border-white/[0.08] bg-white/[0.03] text-slate-400 hover:text-white text-xs font-bold text-center transition-all">🌊 Ocean</button>
+          <button data-theme="fire" class="theme-btn p-2 rounded-xl border border-white/[0.08] bg-white/[0.03] text-slate-400 hover:text-white text-xs font-bold text-center transition-all">🔥 Campfire</button>
+          <button data-theme="cyber" class="theme-btn p-2 rounded-xl border border-white/[0.08] bg-white/[0.03] text-slate-400 hover:text-white text-xs font-bold text-center transition-all">🌆 Cyber</button>
+          <button data-theme="space" class="theme-btn p-2 rounded-xl border border-white/[0.08] bg-white/[0.03] text-slate-400 hover:text-white text-xs font-bold text-center transition-all">🌌 Space</button>
+        </div>
+      </section>
+
+      <!-- Science Explainer Drawer -->
+      <section class="glass-panel rounded-2xl p-5 text-xs text-slate-400 leading-relaxed space-y-2.5">
+        <div class="font-bold text-white text-sm flex items-center gap-1.5">
+          <span>🔬</span> Science Behind Your Soundscape
+        </div>
+        <p>
+          Unlike pure tones that cause ear fatigue and headaches, <strong>NeuroFlow</strong> pairs functional sub-bass entrainment with <strong class="text-slate-200">organic 1/f noise distributions</strong> found in nature (rain, ocean waves, breeze, bird calls).
+        </p>
+        <div class="p-3 rounded-xl bg-black/40 border border-white/[0.06] space-y-2 font-mono text-[11px]">
+          <div>
+            <div class="text-cyan-400 font-bold">&bull; Neural Phase Locking</div>
+            <div class="text-slate-400">Coaxes cortical firing rates to match target frequencies (10Hz Alpha / 15Hz Beta) using low-frequency modulation.</div>
+          </div>
+          <div>
+            <div class="text-emerald-400 font-bold">&bull; Stochastic Nature Masking</div>
+            <div class="text-slate-400">Procedural bird calls & flowing water protect working memory and lower cortisol stress spikes by up to 34%.</div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Audio Stream Tag -->
+  <audio id="audioStream" preload="none" crossorigin="anonymous"></audio>
+
+  <!-- Footer -->
+  <footer class="relative z-10 text-center py-4 border-t border-white/[0.06] text-xs text-slate-500 bg-[#080b12]/80 backdrop-blur-md">
+    NeuroFlow &bull; Free Functional Audio Platform &bull; Diagnostic Matrix + Lossless Streams + Procedural Nature Suite
+  </footer>
+
+  <!-- ========================================================================= -->
+  <!-- JAVASCRIPT LOGIC & COMPLETE WEBAUDIO INTEGRATION -->
+  <!-- ========================================================================= -->
+  <script>
+    /* ==========================================
+       CHANNELS & THEMES CONFIGURATION
+    ========================================== */
+    const CHANNELS = {
+      lofi: {
+        name: "Lo-Fi Study Beats",
+        streamUrl: "https://play.streamafrica.net/lofiradio",
+        band: "15.0 Hz Beta",
+        baseFreq: 110,
+        beatFreq: 15,
+        theme: "cafe",
+        subtitle: "Warm Rhodes • Soft Hip-Hop Drums • 15Hz Beta Active"
+      },
+      nature: {
+        name: "Forest & Nature Sanctuary",
+        streamUrl: "", // Pure procedural nature flow!
+        band: "10.0 Hz Alpha",
+        baseFreq: 96,
+        beatFreq: 10,
+        theme: "forest",
+        subtitle: "Living Birdsong • Gusting Breeze • Mountain Brook • 10Hz Alpha"
+      },
+      piano: {
+        name: "Peaceful Classical Piano",
+        streamUrl: "https://stream.srg-ssr.ch/m/rsc_de/mp3_128",
+        band: "10.0 Hz Alpha",
+        baseFreq: 96,
+        beatFreq: 10,
+        theme: "rain",
+        subtitle: "Solo Piano & Strings • 10Hz Alpha Flow Active"
+      },
+      vaporwave: {
+        name: "Midnight Synthwave",
+        streamUrl: "https://radio.plaza.one/mp3",
+        band: "14.0 Hz Beta",
+        baseFreq: 104,
+        beatFreq: 14,
+        theme: "cyber",
+        subtitle: "Nightwave Plaza • Dreamy Retrowave Synths Active"
+      },
+      ambient: {
+        name: "Deep Sleep & Zen Drone",
+        streamUrl: "https://radio.stereoscenic.com/asp-h",
+        band: "2.5 Hz Delta",
+        baseFreq: 80,
+        beatFreq: 2.5,
+        theme: "space",
+        subtitle: "Weightless Cloud Drone • 2.5Hz Delta Sleep Active"
+      }
+    };
+
+    const THEMES = {
+      cafe: "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?q=80&w=1600&auto=format&fit=crop",
+      forest: "https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=1600&auto=format&fit=crop",
+      rain: "https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?q=80&w=1600&auto=format&fit=crop",
+      ocean: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1600&auto=format&fit=crop",
+      fire: "https://images.unsplash.com/photo-1525972385306-44298105096e?q=80&w=1600&auto=format&fit=crop",
+      cyber: "https://images.unsplash.com/photo-1508739773434-c26b3d09e071?q=80&w=1600&auto=format&fit=crop",
+      space: "https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?q=80&w=1600&auto=format&fit=crop"
+    };
+
+    /* ==========================================
+       NEURAL AUDIO ENGINE WITH PROCEDURAL NATURE SUITE
+    ========================================== */
+    class NeuralEngine {
+      constructor() {
+        this.ctx = null;
+        this.audioEl = document.getElementById('audioStream');
+        this.isPlaying = false;
+        this.currentKey = 'lofi';
+        this.isPureNature = false;
+        this.lastMusicVol = 0.85;
+
+        // Shared buffers
+        this.whiteBuffer = null;
+        this.pinkBuffer = null;
+        this.brownBuffer = null;
+
+        // Sound nodes
+        this.subBass = { leftOsc: null, rightOsc: null, gain: null, baseFreq: 110, beatFreq: 15 };
+        this.brown = { node: null, gain: null };
+        this.rain = { node: null, gain: null };
+        this.wind = { node: null, filter: null, gain: null, lfo: null };
+        this.ocean = { node: null, filter: null, gain: null, lfo: null };
+        this.stream = { node: null, gain: null };
+        this.crickets = { osc: null, modOsc: null, gain: null };
+        this.fire = { node: null, gain: null, crackleInterval: null };
+        this.birds = { gain: null, timeout: null };
+        this.thunder = { gain: null, autoInterval: null };
+
+        // Volumes state
+        this.vols = {
+          music: 0.85,
+          binaural: 0.30,
+          brown: 0.45,
+          rain: 0.35,
+          thunder: 0.0,
+          wind: 0.40,
+          ocean: 0.0,
+          birds: 0.50,
+          stream: 0.45,
+          crickets: 0.0,
+          fire: 0.0
+        };
+
+        this.audioEl.volume = this.vols.music;
+        this.audioEl.addEventListener('playing', () => {
+          this.isPlaying = true;
+          updatePlayUI(true);
+        });
+        this.audioEl.addEventListener('pause', () => {
+          if (this.audioEl.paused && !this.isPlayingProceduralOnly()) {
+            this.isPlaying = false;
+            updatePlayUI(false);
+          }
+        });
+      }
+
+      isPlayingProceduralOnly() {
+        return this.currentKey === 'nature' || this.isPureNature;
+      }
+
+      createSharedBuffers() {
+        const sr = this.ctx.sampleRate;
+        const bufLen = sr * 3; // 3 seconds loop buffer
+
+        // 1. White Noise
+        this.whiteBuffer = this.ctx.createBuffer(1, bufLen, sr);
+        const wOut = this.whiteBuffer.getChannelData(0);
+        for (let i = 0; i < bufLen; i++) {
+          wOut[i] = Math.random() * 2 - 1;
+        }
+
+        // 2. Pink Noise (Paul Kellet filter approximation)
+        this.pinkBuffer = this.ctx.createBuffer(1, bufLen, sr);
+        const pOut = this.pinkBuffer.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        for (let i = 0; i < bufLen; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          pOut[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.11;
+          b6 = white * 0.115926;
+        }
+
+        // 3. Brown Noise (Integrated Brownian)
+        this.brownBuffer = this.ctx.createBuffer(1, bufLen, sr);
+        const brOut = this.brownBuffer.getChannelData(0);
+        let lastOut = 0;
+        for (let i = 0; i < bufLen; i++) {
+          const w = Math.random() * 2 - 1;
+          brOut[i] = (lastOut + 0.02 * w) / 1.02;
+          lastOut = brOut[i];
+          brOut[i] *= 2.6;
+        }
+      }
+
+      initCtx() {
+        if (this.ctx) return;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        this.ctx = new AudioCtx();
+        this.createSharedBuffers();
+
+        // ----------------------------------------------------
+        // 1. Sub-Bass Binaural Entrainment
+        // ----------------------------------------------------
+        const merger = this.ctx.createChannelMerger(2);
+        this.subBass.gain = this.ctx.createGain();
+        this.subBass.gain.gain.setValueAtTime(this.vols.binaural * 0.35, this.ctx.currentTime);
+
+        const subFilter = this.ctx.createBiquadFilter();
+        subFilter.type = 'lowpass';
+        subFilter.frequency.setValueAtTime(140, this.ctx.currentTime);
+
+        this.subBass.leftOsc = this.ctx.createOscillator();
+        this.subBass.leftOsc.type = 'sine';
+        this.subBass.leftOsc.frequency.setValueAtTime(this.subBass.baseFreq, this.ctx.currentTime);
+
+        this.subBass.rightOsc = this.ctx.createOscillator();
+        this.subBass.rightOsc.type = 'sine';
+        this.subBass.rightOsc.frequency.setValueAtTime(this.subBass.baseFreq + this.subBass.beatFreq, this.ctx.currentTime);
+
+        this.subBass.leftOsc.connect(merger, 0, 0);
+        this.subBass.rightOsc.connect(merger, 0, 1);
+        merger.connect(subFilter);
+        subFilter.connect(this.subBass.gain);
+        this.subBass.gain.connect(this.ctx.destination);
+
+        this.subBass.leftOsc.start();
+        this.subBass.rightOsc.start();
+
+        // ----------------------------------------------------
+        // 2. ADHD Brown Noise Blanket
+        // ----------------------------------------------------
+        const bSource = this.ctx.createBufferSource();
+        bSource.buffer = this.brownBuffer;
+        bSource.loop = true;
+        this.brown.gain = this.ctx.createGain();
+        this.brown.gain.gain.setValueAtTime(this.vols.brown * 0.45, this.ctx.currentTime);
+        bSource.connect(this.brown.gain);
+        this.brown.gain.connect(this.ctx.destination);
+        bSource.start();
+
+        // ----------------------------------------------------
+        // 3. Rain Texture (Pink noise + Bandpass)
+        // ----------------------------------------------------
+        const rSource = this.ctx.createBufferSource();
+        rSource.buffer = this.pinkBuffer;
+        rSource.loop = true;
+        const rFilter = this.ctx.createBiquadFilter();
+        rFilter.type = 'bandpass';
+        rFilter.frequency.setValueAtTime(1400, this.ctx.currentTime);
+        rFilter.Q.setValueAtTime(0.7, this.ctx.currentTime);
+        this.rain.gain = this.ctx.createGain();
+        this.rain.gain.gain.setValueAtTime(this.vols.rain * 0.35, this.ctx.currentTime);
+        rSource.connect(rFilter);
+        rFilter.connect(this.rain.gain);
+        this.rain.gain.connect(this.ctx.destination);
+        rSource.start();
+
+        // ----------------------------------------------------
+        // 4. Forest Wind & Gusting Breeze (LFO Swept Bandpass)
+        // ----------------------------------------------------
+        const wSource = this.ctx.createBufferSource();
+        wSource.buffer = this.pinkBuffer;
+        wSource.loop = true;
+        this.wind.filter = this.ctx.createBiquadFilter();
+        this.wind.filter.type = 'bandpass';
+        this.wind.filter.frequency.setValueAtTime(420, this.ctx.currentTime);
+        this.wind.filter.Q.setValueAtTime(2.2, this.ctx.currentTime);
+
+        // Wind LFO: sweeps filter frequency 200Hz - 640Hz for organic gusts
+        const windLFO = this.ctx.createOscillator();
+        windLFO.frequency.setValueAtTime(0.14, this.ctx.currentTime); // ~7s cycle
+        const windLFOGain = this.ctx.createGain();
+        windLFOGain.gain.setValueAtTime(220, this.ctx.currentTime);
+        windLFO.connect(windLFOGain);
+        windLFOGain.connect(this.wind.filter.frequency);
+        windLFO.start();
+
+        this.wind.gain = this.ctx.createGain();
+        this.wind.gain.gain.setValueAtTime(this.vols.wind * 0.45, this.ctx.currentTime);
+        wSource.connect(this.wind.filter);
+        this.wind.filter.connect(this.wind.gain);
+        this.wind.gain.connect(this.ctx.destination);
+        wSource.start();
+
+        // ----------------------------------------------------
+        // 5. Ocean Waves & Surf (Periodic Breaker Swell)
+        // ----------------------------------------------------
+        const oSource = this.ctx.createBufferSource();
+        oSource.buffer = this.pinkBuffer;
+        oSource.loop = true;
+        this.ocean.filter = this.ctx.createBiquadFilter();
+        this.ocean.filter.type = 'lowpass';
+        this.ocean.filter.frequency.setValueAtTime(320, this.ctx.currentTime);
+
+        // Wave LFO: 9-second period swell
+        const oceanLFO = this.ctx.createOscillator();
+        oceanLFO.frequency.setValueAtTime(0.11, this.ctx.currentTime);
+        const oceanLFOGain = this.ctx.createGain();
+        oceanLFOGain.gain.setValueAtTime(220, this.ctx.currentTime);
+        oceanLFO.connect(oceanLFOGain);
+        oceanLFOGain.connect(this.ocean.filter.frequency);
+        oceanLFO.start();
+
+        this.ocean.gain = this.ctx.createGain();
+        this.ocean.gain.gain.setValueAtTime(this.vols.ocean * 0.40, this.ctx.currentTime);
+        oSource.connect(this.ocean.filter);
+        this.ocean.filter.connect(this.ocean.gain);
+        this.ocean.gain.connect(this.ctx.destination);
+        oSource.start();
+
+        // ----------------------------------------------------
+        // 6. Babbling Mountain Brook (Dual Resonant Peak + Flutter)
+        // ----------------------------------------------------
+        const sSource = this.ctx.createBufferSource();
+        sSource.buffer = this.whiteBuffer;
+        sSource.loop = true;
+
+        const sFilter1 = this.ctx.createBiquadFilter();
+        sFilter1.type = 'bandpass';
+        sFilter1.frequency.setValueAtTime(760, this.ctx.currentTime);
+        sFilter1.Q.setValueAtTime(4.5, this.ctx.currentTime);
+
+        const sFilter2 = this.ctx.createBiquadFilter();
+        sFilter2.type = 'bandpass';
+        sFilter2.frequency.setValueAtTime(1300, this.ctx.currentTime);
+        sFilter2.Q.setValueAtTime(5.0, this.ctx.currentTime);
+
+        const sSubGain = this.ctx.createGain();
+        sSource.connect(sFilter1);
+        sSource.connect(sFilter2);
+        sFilter1.connect(sSubGain);
+        sFilter2.connect(sSubGain);
+
+        this.stream.gain = this.ctx.createGain();
+        this.stream.gain.gain.setValueAtTime(this.vols.stream * 0.35, this.ctx.currentTime);
+        sSubGain.connect(this.stream.gain);
+        this.stream.gain.connect(this.ctx.destination);
+        sSource.start();
+
+        // ----------------------------------------------------
+        // 7. Night Forest Crickets (Pulsed High-Frequency Trill)
+        // ----------------------------------------------------
+        this.crickets.osc = this.ctx.createOscillator();
+        this.crickets.osc.type = 'sine';
+        this.crickets.osc.frequency.setValueAtTime(4800, this.ctx.currentTime);
+
+        const cricketMod = this.ctx.createOscillator();
+        cricketMod.type = 'square';
+        cricketMod.frequency.setValueAtTime(22, this.ctx.currentTime); // 22Hz trill
+        const cricketModGain = this.ctx.createGain();
+        cricketModGain.gain.setValueAtTime(0.5, this.ctx.currentTime);
+        cricketMod.connect(cricketModGain);
+
+        const cricketCarrierGain = this.ctx.createGain();
+        cricketCarrierGain.gain.setValueAtTime(0.5, this.ctx.currentTime);
+        cricketModGain.connect(cricketCarrierGain.gain);
+
+        this.crickets.gain = this.ctx.createGain();
+        this.crickets.gain.gain.setValueAtTime(this.vols.crickets * 0.12, this.ctx.currentTime);
+
+        this.crickets.osc.connect(cricketCarrierGain);
+        cricketCarrierGain.connect(this.crickets.gain);
+        this.crickets.gain.connect(this.ctx.destination);
+
+        this.crickets.osc.start();
+        cricketMod.start();
+
+        // ----------------------------------------------------
+        // 8. Campfire & Wood Crackle (Warm hiss + sporadic snaps)
+        // ----------------------------------------------------
+        const fSource = this.ctx.createBufferSource();
+        fSource.buffer = this.brownBuffer;
+        fSource.loop = true;
+        const fFilter = this.ctx.createBiquadFilter();
+        fFilter.type = 'lowpass';
+        fFilter.frequency.setValueAtTime(320, this.ctx.currentTime);
+        this.fire.gain = this.ctx.createGain();
+        this.fire.gain.gain.setValueAtTime(this.vols.fire * 0.40, this.ctx.currentTime);
+        fSource.connect(fFilter);
+        fFilter.connect(this.fire.gain);
+        this.fire.gain.connect(this.ctx.destination);
+        fSource.start();
+        this.startCampfireSnaps();
+
+        // ----------------------------------------------------
+        // 9. Forest Birds & Wildlife Voices (Avian Synthesizer)
+        // ----------------------------------------------------
+        this.birds.gain = this.ctx.createGain();
+        this.birds.gain.gain.setValueAtTime(this.vols.birds * 0.30, this.ctx.currentTime);
+        this.birds.gain.connect(this.ctx.destination);
+        this.scheduleBirdCall();
+
+        // ----------------------------------------------------
+        // 10. Distant Thunder (Sub-bass rumble)
+        // ----------------------------------------------------
+        this.thunder.gain = this.ctx.createGain();
+        this.thunder.gain.gain.setValueAtTime(this.vols.thunder * 0.50, this.ctx.currentTime);
+        this.thunder.gain.connect(this.ctx.destination);
+        this.startThunderAutoTimer();
+      }
+
+      /* ==========================================
+         PROCEDURAL BIRD CALL GENERATOR
+      ========================================== */
+      scheduleBirdCall() {
+        if (!this.ctx) return;
+        const delay = 2500 + Math.random() * 4500; // 2.5 - 7 seconds
+        this.birds.timeout = setTimeout(() => {
+          if (this.ctx && this.ctx.state === 'running' && this.vols.birds > 0.05) {
+            this.singBirdMotif();
+          }
+          this.scheduleBirdCall();
+        }, delay);
+      }
+
+      singBirdMotif() {
+        if (!this.ctx) return;
+        const motifType = Math.floor(Math.random() * 3);
+        const now = this.ctx.currentTime;
+        const panVal = (Math.random() * 1.4) - 0.7; // Stereo field -0.7 to +0.7
+
+        let panner = null;
+        if (this.ctx.createStereoPanner) {
+          panner = this.ctx.createStereoPanner();
+          panner.pan.setValueAtTime(panVal, now);
+        }
+
+        if (motifType === 0) {
+          // Double ascending chirps
+          this.playSingleChirp(now, 3100, 4800, 0.09, panner);
+          this.playSingleChirp(now + 0.12, 3600, 5600, 0.11, panner);
+        } else if (motifType === 1) {
+          // Sweet descending call
+          this.playSingleChirp(now, 5200, 3200, 0.14, panner);
+          if (Math.random() > 0.5) {
+            this.playSingleChirp(now + 0.16, 4400, 2900, 0.12, panner);
+          }
+        } else {
+          // Quick triple trill
+          this.playSingleChirp(now, 4100, 4900, 0.06, panner);
+          this.playSingleChirp(now + 0.08, 4300, 5200, 0.06, panner);
+          this.playSingleChirp(now + 0.16, 4600, 5700, 0.08, panner);
+        }
+      }
+
+      playSingleChirp(startTime, startFreq, endFreq, dur, panner) {
+        const osc = this.ctx.createOscillator();
+        const chirpGain = this.ctx.createGain();
+        osc.type = 'sine';
+
+        // Frequency glide
+        osc.frequency.setValueAtTime(startFreq, startTime);
+        osc.frequency.exponentialRampToValueAtTime(endFreq, startTime + dur);
+
+        // Amplitude envelope
+        chirpGain.gain.setValueAtTime(0.0001, startTime);
+        chirpGain.gain.linearRampToValueAtTime(0.35, startTime + 0.015);
+        chirpGain.gain.exponentialRampToValueAtTime(0.0001, startTime + dur);
+
+        osc.connect(chirpGain);
+        if (panner) {
+          chirpGain.connect(panner);
+          panner.connect(this.birds.gain);
+        } else {
+          chirpGain.connect(this.birds.gain);
+        }
+
+        osc.start(startTime);
+        osc.stop(startTime + dur + 0.02);
+      }
+
+      /* ==========================================
+         PROCEDURAL CAMPFIRE SNAPS & CRACKLES
+      ========================================== */
+      startCampfireSnaps() {
+        if (this.fire.crackleInterval) clearInterval(this.fire.crackleInterval);
+        this.fire.crackleInterval = setInterval(() => {
+          if (!this.ctx || this.ctx.state !== 'running' || this.vols.fire < 0.05) return;
+          if (Math.random() < 0.45) {
+            this.triggerFireCrackle();
+          }
+        }, 60);
+      }
+
+      triggerFireCrackle() {
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const popGain = this.ctx.createGain();
+        const hp = this.ctx.createBiquadFilter();
+        hp.type = 'highpass';
+        hp.frequency.setValueAtTime(2200, now);
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(600 + Math.random() * 2400, now);
+
+        const dur = 0.005 + Math.random() * 0.015;
+        const amp = (0.2 + Math.random() * 0.8) * 0.35;
+        popGain.gain.setValueAtTime(amp, now);
+        popGain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+
+        osc.connect(hp);
+        hp.connect(popGain);
+        popGain.connect(this.fire.gain);
+
+        osc.start(now);
+        osc.stop(now + dur + 0.01);
+      }
+
+      /* ==========================================
+         PROCEDURAL ROLLING THUNDER
+      ========================================== */
+      startThunderAutoTimer() {
+        if (this.thunder.autoInterval) clearInterval(this.thunder.autoInterval);
+        this.thunder.autoInterval = setInterval(() => {
+          if (this.ctx && this.ctx.state === 'running' && this.vols.thunder > 0.08) {
+            this.triggerThunder();
+          }
+        }, 40000);
+      }
+
+      triggerThunder() {
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        const tSource = this.ctx.createBufferSource();
+        tSource.buffer = this.brownBuffer;
+
+        const tFilter = this.ctx.createBiquadFilter();
+        tFilter.type = 'lowpass';
+        tFilter.frequency.setValueAtTime(110, now);
+        tFilter.Q.setValueAtTime(3.0, now);
+
+        const tGain = this.ctx.createGain();
+        tGain.gain.setValueAtTime(0.001, now);
+        tGain.gain.linearRampToValueAtTime(0.7, now + 0.5);
+        tGain.gain.exponentialRampToValueAtTime(0.2, now + 2.2);
+        tGain.gain.exponentialRampToValueAtTime(0.0001, now + 5.5);
+
+        tSource.connect(tFilter);
+        tFilter.connect(tGain);
+        tGain.connect(this.thunder.gain);
+
+        tSource.start(now);
+        tSource.stop(now + 6.0);
+      }
+
+      setTuning(baseFreq, beatFreq) {
+        this.subBass.baseFreq = baseFreq;
+        this.subBass.beatFreq = beatFreq;
+        if (this.ctx && this.subBass.leftOsc) {
+          const t = this.ctx.currentTime + 0.1;
+          this.subBass.leftOsc.frequency.linearRampToValueAtTime(baseFreq, t);
+          this.subBass.rightOsc.frequency.linearRampToValueAtTime(baseFreq + beatFreq, t);
+        }
+      }
+
+      async switchChannel(key) {
+        const ch = CHANNELS[key];
+        if (!ch) return;
+        this.currentKey = key;
+        this.setTuning(ch.baseFreq, ch.beatFreq);
+
+        const wasPlaying = this.isPlaying;
+
+        if (!ch.streamUrl) {
+          // Pure Nature Channel: mute web audio stream, engage lush nature preset
+          this.audioEl.pause();
+          this.audioEl.src = "";
+          this.applyNaturePreset('forest');
+          if (wasPlaying) {
+            if (this.ctx && this.ctx.state === 'suspended') await this.ctx.resume();
+            this.isPlaying = true;
+            updatePlayUI(true);
+          }
+        } else {
+          this.audioEl.src = ch.streamUrl;
+          if (wasPlaying) {
+            try { await this.audioEl.play(); } catch (e) { console.warn(e); }
+          }
+        }
+      }
+
+      async play() {
+        this.initCtx();
+        if (this.ctx.state === 'suspended') await this.ctx.resume();
+        const ch = CHANNELS[this.currentKey];
+
+        if (!ch.streamUrl) {
+          // Pure procedural stream
+          this.isPlaying = true;
+          updatePlayUI(true);
+          return;
+        }
+
+        if (!this.audioEl.src || this.audioEl.src !== ch.streamUrl) {
+          this.audioEl.src = ch.streamUrl;
+        }
+        try {
+          await this.audioEl.play();
+          this.isPlaying = true;
+          updatePlayUI(true);
+        } catch (err) {
+          console.warn("Play blocked:", err);
+          // Still consider active for procedural sounds
+          this.isPlaying = true;
+          updatePlayUI(true);
+        }
+      }
+
+      pause() {
+        this.audioEl.pause();
+        if (this.ctx && this.ctx.state === 'running') this.ctx.suspend();
+        this.isPlaying = false;
+        updatePlayUI(false);
+      }
+
+      setGain(node, val, multiplier = 1) {
+        if (node && this.ctx) {
+          node.gain.linearRampToValueAtTime(val * multiplier, this.ctx.currentTime + 0.05);
+        }
+      }
+
+      togglePureNature() {
+        this.isPureNature = !this.isPureNature;
+        const btn = document.getElementById('pureNatureBtn');
+        const text = document.getElementById('pureNatureText');
+
+        if (this.isPureNature) {
+          this.lastMusicVol = this.vols.music;
+          this.vols.music = 0;
+          this.audioEl.volume = 0;
+          document.getElementById('volMusic').value = 0;
+          document.getElementById('valMusic').innerText = '0%';
+
+          btn.classList.add('bg-emerald-500', 'text-white', 'shadow-[0_0_15px_rgba(16,185,129,0.5)]');
+          btn.classList.remove('bg-emerald-500/10', 'text-emerald-300');
+          text.innerText = 'Pure Nature Active';
+
+          // If all nature sounds are 0, turn on Forest preset
+          if (this.vols.birds === 0 && this.vols.wind === 0 && this.vols.stream === 0) {
+            this.applyNaturePreset('forest');
+          }
+        } else {
+          this.vols.music = this.lastMusicVol || 0.85;
+          this.audioEl.volume = this.vols.music;
+          const p = Math.round(this.vols.music * 100);
+          document.getElementById('volMusic').value = p;
+          document.getElementById('valMusic').innerText = `${p}%`;
+
+          btn.classList.remove('bg-emerald-500', 'text-white', 'shadow-[0_0_15px_rgba(16,185,129,0.5)]');
+          btn.classList.add('bg-emerald-500/10', 'text-emerald-300');
+          text.innerText = 'Pure Nature Mode';
+        }
+      }
+
+      applyNaturePreset(name) {
+        const presets = {
+          forest: { rain: 0, thunder: 0, wind: 45, ocean: 0, birds: 65, stream: 50, crickets: 0, fire: 0, theme: 'forest' },
+          rainstorm: { rain: 75, thunder: 65, wind: 50, ocean: 0, birds: 0, stream: 0, crickets: 0, fire: 0, theme: 'rain' },
+          ocean: { rain: 0, thunder: 0, wind: 35, ocean: 75, birds: 20, stream: 0, crickets: 0, fire: 0, theme: 'ocean' },
+          river: { rain: 0, thunder: 0, wind: 30, ocean: 0, birds: 55, stream: 75, crickets: 0, fire: 0, theme: 'forest' },
+          campfire: { rain: 0, thunder: 0, wind: 25, ocean: 0, birds: 0, stream: 0, crickets: 50, fire: 70, theme: 'fire' },
+          breeze: { rain: 0, thunder: 0, wind: 70, ocean: 0, birds: 30, stream: 0, crickets: 0, fire: 0, theme: 'forest' }
+        };
+
+        const cfg = presets[name];
+        if (!cfg) return;
+
+        this.updateSoundSlider('volRain', 'valRain', cfg.rain, (v) => { this.vols.rain = v; this.setGain(this.rain.gain, v, 0.35); });
+        this.updateSoundSlider('volThunder', 'valThunder', cfg.thunder, (v) => { this.vols.thunder = v; this.setGain(this.thunder.gain, v, 0.50); });
+        this.updateSoundSlider('volWind', 'valWind', cfg.wind, (v) => { this.vols.wind = v; this.setGain(this.wind.gain, v, 0.45); });
+        this.updateSoundSlider('volOcean', 'valOcean', cfg.ocean, (v) => { this.vols.ocean = v; this.setGain(this.ocean.gain, v, 0.40); });
+        this.updateSoundSlider('volBirds', 'valBirds', cfg.birds, (v) => { this.vols.birds = v; this.setGain(this.birds.gain, v, 0.30); });
+        this.updateSoundSlider('volStream', 'valStream', cfg.stream, (v) => { this.vols.stream = v; this.setGain(this.stream.gain, v, 0.35); });
+        this.updateSoundSlider('volCrickets', 'valCrickets', cfg.crickets, (v) => { this.vols.crickets = v; this.setGain(this.crickets.gain, v, 0.12); });
+        this.updateSoundSlider('volFire', 'valFire', cfg.fire, (v) => { this.vols.fire = v; this.setGain(this.fire.gain, v, 0.40); });
+
+        setTheme(cfg.theme);
+        document.getElementById('prescribedNatureVal').innerText = name.charAt(0).toUpperCase() + name.slice(1);
+      }
+
+      updateSoundSlider(sliderId, labelId, percentVal, callback) {
+        const slider = document.getElementById(sliderId);
+        const label = document.getElementById(labelId);
+        if (slider && label) {
+          slider.value = percentVal;
+          label.innerText = `${percentVal}%`;
+          callback(percentVal / 100);
+        }
+      }
+
+      muteAllNature() {
+        const ids = ['volRain', 'volThunder', 'volWind', 'volOcean', 'volBirds', 'volStream', 'volCrickets', 'volFire'];
+        ids.forEach(id => {
+          const s = document.getElementById(id);
+          if (s) {
+            s.value = 0;
+            s.dispatchEvent(new Event('input'));
+          }
+        });
+        document.getElementById('prescribedNatureVal').innerText = "Muted";
+      }
+    }
+
+    const engine = new NeuralEngine();
+
+    /* ==========================================
+       SCIENTIFIC ONBOARDING QUIZ CONTROLLER
+    ========================================== */
+    const quizModal = document.getElementById('quizModal');
+    const quizProgressBar = document.getElementById('quizProgressBar');
+    const quizStepNumber = document.getElementById('quizStepNumber');
+    const quizSteps = [
+      document.getElementById('quizStep1'),
+      document.getElementById('quizStep2'),
+      document.getElementById('quizStep3'),
+      document.getElementById('quizStep4'),
+      document.getElementById('quizCalibrating')
+    ];
+
+    let currentStepIdx = 0;
+    const userProfile = {
+      goal: 'focus',
+      band: '15.0 Hz Beta',
+      state: 'scattered',
+      env: 'nature',
+      music: 'lofi'
+    };
+
+    function showQuizStep(stepIdx) {
+      quizSteps.forEach((s, idx) => {
+        if (idx === stepIdx) s.classList.remove('hidden');
+        else s.classList.add('hidden');
+      });
+      currentStepIdx = stepIdx;
+      if (stepIdx < 4) {
+        quizStepNumber.innerText = stepIdx + 1;
+        quizProgressBar.style.width = `${((stepIdx + 1) / 4) * 100}%`;
+      }
+    }
+
+    // Step 1 clicks
+    document.querySelectorAll('#quizStep1 .quiz-option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        userProfile.goal = btn.getAttribute('data-goal');
+        userProfile.band = btn.getAttribute('data-band');
+        showQuizStep(1);
+      });
+    });
+
+    // Step 2 clicks
+    document.querySelectorAll('#quizStep2 .quiz-option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        userProfile.state = btn.getAttribute('data-state');
+        showQuizStep(2);
+      });
+    });
+
+    // Step 3 clicks
+    document.querySelectorAll('#quizStep3 .quiz-option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        userProfile.env = btn.getAttribute('data-env');
+        showQuizStep(3);
+      });
+    });
+
+    // Step 4 clicks -> Triggers Futuristic Calibration
+    document.querySelectorAll('#quizStep4 .quiz-option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        userProfile.music = btn.getAttribute('data-music');
+        runNeuralCalibration();
+      });
+    });
+
+    // Skip Button
+    document.getElementById('quizSkipBtn').addEventListener('click', () => {
+      applyCalibrationAndStart();
+    });
+
+    // Re-calibrate button in header
+    document.getElementById('recalibrateBtn').addEventListener('click', () => {
+      quizModal.classList.remove('hidden');
+      quizModal.style.opacity = '1';
+      showQuizStep(0);
+    });
+
+    function runNeuralCalibration() {
+      showQuizStep(4);
+      quizProgressBar.style.width = '100%';
+
+      const calcPercent = document.getElementById('calcPercent');
+      const calcStatusText = document.getElementById('calcStatusText');
+      const calcDetails = document.getElementById('calcDetails');
+      const diag1 = document.getElementById('diag1');
+      const diag2 = document.getElementById('diag2');
+      const diag3 = document.getElementById('diag3');
+      const diag4 = document.getElementById('diag4');
+      const diagBand = document.getElementById('diagBand');
+      const diagMask = document.getElementById('diagMask');
+
+      diagBand.innerText = userProfile.band;
+      const maskVal = userProfile.env === 'nature' ? 'Forest & Wildlife Active' : (userProfile.env === 'noisy' ? '55% Brown Noise' : '30% Gentle Noise');
+      diagMask.innerText = maskVal;
+
+      let progress = 0;
+      const interval = setInterval(() => {
+        progress += 4;
+        if (progress > 100) progress = 100;
+        calcPercent.innerText = `${progress}%`;
+
+        if (progress === 30) {
+          calcStatusText.innerText = "Synthesizing Sub-Bass Neural Bed...";
+          calcDetails.innerText = `Locking ${userProfile.band} phase timing...`;
+          diag2.classList.remove('opacity-0');
+        } else if (progress === 65) {
+          calcStatusText.innerText = "Synthesizing Procedural Nature Layers...";
+          calcDetails.innerText = `Acoustic filter: ${maskVal}`;
+          diag3.classList.remove('opacity-0');
+        } else if (progress === 95) {
+          calcStatusText.innerText = "Harmonizing Stream with Cognitive State...";
+          calcDetails.innerText = "Calibration Complete!";
+          diag4.classList.remove('opacity-0');
+        } else if (progress >= 100) {
+          clearInterval(interval);
+          setTimeout(() => {
+            applyCalibrationAndStart();
+          }, 800);
+        }
+      }, 50);
+    }
+
+    function applyCalibrationAndStart() {
+      // Fade out modal
+      quizModal.style.opacity = '0';
+      setTimeout(() => {
+        quizModal.classList.add('hidden');
+      }, 300);
+
+      // Apply channel
+      const chKey = userProfile.music || 'lofi';
+      selectChannel(chKey);
+
+      // If nature environment was picked, engage rich forest soundscape
+      if (userProfile.env === 'nature') {
+        engine.applyNaturePreset('forest');
+      }
+
+      // Update prescription banner
+      document.getElementById('prescribedBand').innerText = CHANNELS[chKey].band;
+      document.getElementById('canvasBandHz').innerText = CHANNELS[chKey].band.split(' ')[0];
+      document.getElementById('prescribedStreamVal').innerText = CHANNELS[chKey].name.split(' ')[0];
+
+      // Auto start soundscape seamlessly
+      engine.play();
+    }
+
+    /* ==========================================
+       MAIN PLAYER & MIXER CONTROLLERS
+    ========================================== */
+    const masterPlayBtn = document.getElementById('masterPlayBtn');
+    const masterPlayIcon = document.getElementById('masterPlayIcon');
+    const nowPlayingTitle = document.getElementById('nowPlayingTitle');
+    const nowPlayingSubtitle = document.getElementById('nowPlayingSubtitle');
+    const sessionStatusBadge = document.getElementById('sessionStatusBadge');
+
+    function updatePlayUI(playing) {
+      if (playing) {
+        masterPlayIcon.innerHTML = `<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>`;
+        sessionStatusBadge.innerText = "Active • Entrainment In Sync";
+        sessionStatusBadge.parentElement.classList.remove('border-emerald-500/30', 'bg-emerald-500/10', 'text-emerald-400');
+        sessionStatusBadge.parentElement.classList.add('border-cyan-500/40', 'bg-cyan-500/15', 'text-cyan-300');
+      } else {
+        masterPlayIcon.innerHTML = `<polygon points="5 3 19 12 5 21 5 3"/>`;
+        sessionStatusBadge.innerText = "Paused • Click Play";
+        sessionStatusBadge.parentElement.classList.remove('border-cyan-500/40', 'bg-cyan-500/15', 'text-cyan-300');
+        sessionStatusBadge.parentElement.classList.add('border-emerald-500/30', 'bg-emerald-500/10', 'text-emerald-400');
+      }
+    }
+
+    masterPlayBtn.addEventListener('click', () => {
+      if (!engine.isPlaying) engine.play();
+      else engine.pause();
+    });
+
+    // Channel Pills
+    const channelPills = document.querySelectorAll('.channel-pill');
+    function selectChannel(key) {
+      const ch = CHANNELS[key];
+      if (!ch) return;
+
+      channelPills.forEach(p => {
+        if (p.getAttribute('data-channel') === key) {
+          p.classList.add('active', 'border-cyan-400', 'bg-cyan-500/15');
+          p.classList.remove('border-white/[0.08]', 'bg-white/[0.03]');
+        } else {
+          p.classList.remove('active', 'border-cyan-400', 'bg-cyan-500/15');
+          p.classList.add('border-white/[0.08]', 'bg-white/[0.03]');
+        }
+      });
+
+      nowPlayingTitle.innerText = ch.name;
+      nowPlayingSubtitle.innerText = ch.subtitle;
+      document.getElementById('binauralBandText').innerText = `Warm ${ch.band} (Deep sub-bass)`;
+      document.getElementById('canvasBandHz').innerText = ch.band.split(' ')[0];
+
+      setTheme(ch.theme);
+      engine.switchChannel(key);
+    }
+
+    channelPills.forEach(p => {
+      p.addEventListener('click', () => {
+        selectChannel(p.getAttribute('data-channel'));
+      });
+    });
+
+    // Theme Selector
+    const themeBtns = document.querySelectorAll('.theme-btn');
+    const backdropBg = document.getElementById('backdropBg');
+    function setTheme(themeKey) {
+      if (THEMES[themeKey]) {
+        backdropBg.style.backgroundImage = `url('${THEMES[themeKey]}')`;
+        themeBtns.forEach(b => {
+          if (b.getAttribute('data-theme') === themeKey) {
+            b.classList.add('active', 'border-cyan-400', 'bg-cyan-500/10', 'text-white');
+            b.classList.remove('border-white/[0.08]', 'bg-white/[0.03]', 'text-slate-400');
+          } else {
+            b.classList.remove('active', 'border-cyan-400', 'bg-cyan-500/10', 'text-white');
+            b.classList.add('border-white/[0.08]', 'bg-white/[0.03]', 'text-slate-400');
+          }
+        });
+      }
+    }
+    themeBtns.forEach(b => {
+      b.addEventListener('click', () => setTheme(b.getAttribute('data-theme')));
+    });
+
+    // Volume Slider Helper
+    function setupSlider(id, valId, onChange) {
+      const s = document.getElementById(id);
+      const label = document.getElementById(valId);
+      s.addEventListener('input', (e) => {
+        const v = parseInt(e.target.value, 10);
+        label.innerText = `${v}%`;
+        onChange(v / 100);
+      });
+    }
+
+    // Core mixer sliders
+    setupSlider('volMusic', 'valMusic', (v) => {
+      engine.vols.music = v;
+      engine.audioEl.volume = v;
+    });
+
+    setupSlider('volBinaural', 'valBinaural', (v) => {
+      engine.vols.binaural = v;
+      engine.setGain(engine.subBass.gain, v, 0.35);
+    });
+
+    setupSlider('volBrown', 'valBrown', (v) => {
+      engine.vols.brown = v;
+      engine.setGain(engine.brown.gain, v, 0.45);
+    });
+
+    // Nature Suite sliders
+    setupSlider('volRain', 'valRain', (v) => {
+      engine.vols.rain = v;
+      engine.setGain(engine.rain.gain, v, 0.35);
+    });
+
+    setupSlider('volThunder', 'valThunder', (v) => {
+      engine.vols.thunder = v;
+      engine.setGain(engine.thunder.gain, v, 0.50);
+    });
+
+    setupSlider('volWind', 'valWind', (v) => {
+      engine.vols.wind = v;
+      engine.setGain(engine.wind.gain, v, 0.45);
+    });
+
+    setupSlider('volOcean', 'valOcean', (v) => {
+      engine.vols.ocean = v;
+      engine.setGain(engine.ocean.gain, v, 0.40);
+    });
+
+    setupSlider('volBirds', 'valBirds', (v) => {
+      engine.vols.birds = v;
+      engine.setGain(engine.birds.gain, v, 0.30);
+    });
+
+    setupSlider('volStream', 'valStream', (v) => {
+      engine.vols.stream = v;
+      engine.setGain(engine.stream.gain, v, 0.35);
+    });
+
+    setupSlider('volCrickets', 'valCrickets', (v) => {
+      engine.vols.crickets = v;
+      engine.setGain(engine.crickets.gain, v, 0.12);
+    });
+
+    setupSlider('volFire', 'valFire', (v) => {
+      engine.vols.fire = v;
+      engine.setGain(engine.fire.gain, v, 0.40);
+    });
+
+    // Reset Core Mix button
+    document.getElementById('resetMixerBtn').addEventListener('click', () => {
+      document.getElementById('volMusic').value = 85;
+      document.getElementById('valMusic').innerText = '85%';
+      engine.audioEl.volume = 0.85;
+
+      document.getElementById('volBinaural').value = 30;
+      document.getElementById('valBinaural').innerText = '30%';
+      engine.setGain(engine.subBass.gain, 0.30, 0.35);
+
+      document.getElementById('volBrown').value = 45;
+      document.getElementById('valBrown').innerText = '45%';
+      engine.setGain(engine.brown.gain, 0.45, 0.45);
+    });
+
+    // Pure Nature Mode Toggle
+    document.getElementById('pureNatureBtn').addEventListener('click', () => {
+      engine.togglePureNature();
+    });
+
+    // Mute All Nature Button
+    document.getElementById('muteAllNatureBtn').addEventListener('click', () => {
+      engine.muteAllNature();
+    });
+
+    // Preset Buttons
+    document.querySelectorAll('.nature-preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const preset = btn.getAttribute('data-nature-preset');
+        engine.applyNaturePreset(preset);
+      });
+    });
+
+    // Thunder instant trigger button
+    document.getElementById('triggerThunderBtn').addEventListener('click', () => {
+      if (!engine.ctx) engine.initCtx();
+      if (engine.ctx && engine.ctx.state === 'suspended') engine.ctx.resume();
+      if (engine.vols.thunder === 0) {
+        engine.updateSoundSlider('volThunder', 'valThunder', 60, (v) => {
+          engine.vols.thunder = v;
+          engine.setGain(engine.thunder.gain, v, 0.50);
+        });
+      }
+      engine.triggerThunder();
+    });
+
+    /* ==========================================
+       REAL-TIME EEG WAVE VISUALIZER CANVAS
+    ========================================== */
+    const canvas = document.getElementById('visualizerCanvas');
+    const ctx = canvas.getContext('2d');
+    let wavePhase = 0;
+
+    function resizeCanvas() {
+      canvas.width = canvas.parentElement.clientWidth;
+      canvas.height = 110;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function renderWave() {
+      requestAnimationFrame(renderWave);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const w = canvas.width;
+      const h = canvas.height;
+      const midY = h / 2;
+
+      if (!engine.isPlaying) {
+        ctx.beginPath();
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.1)";
+        ctx.lineWidth = 1.5;
+        ctx.moveTo(0, midY);
+        ctx.lineTo(w, midY);
+        ctx.stroke();
+        return;
+      }
+
+      wavePhase += 0.045;
+
+      // Primary synchronized wave (Cyan / Emerald gradient)
+      const grad = ctx.createLinearGradient(0, 0, w, 0);
+      grad.addColorStop(0, '#00f2fe');
+      grad.addColorStop(0.5, '#10b981');
+      grad.addColorStop(1, '#9d4edd');
+
+      ctx.beginPath();
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 2.5;
+      ctx.shadowBlur = 12;
+      ctx.shadowColor = '#00f2fe';
+
+      const ch = CHANNELS[engine.currentKey];
+      const speedMult = ch ? (ch.beatFreq / 15) : 1;
+
+      for (let x = 0; x < w; x++) {
+        const freq = 0.018 * speedMult;
+        const envelope = Math.sin(x * 0.006 + wavePhase * 0.6);
+        const y = midY + Math.sin(x * freq + wavePhase) * (26 * envelope);
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Subtle ghost harmonic wave (Purple / Emerald)
+      ctx.beginPath();
+      ctx.strokeStyle = 'rgba(16, 185, 129, 0.35)';
+      ctx.lineWidth = 1.5;
+      ctx.shadowBlur = 0;
+
+      for (let x = 0; x < w; x++) {
+        const freq = 0.035 * speedMult;
+        const envelope = Math.cos(x * 0.008 - wavePhase * 0.4);
+        const y = midY + Math.cos(x * freq - wavePhase) * (14 * envelope);
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+    renderWave();
+
+    /* ==========================================
+       POMODORO FOCUS TIMER
+    ========================================== */
+    let timerInt = null;
+    let timerTotal = 25 * 60;
+    let timerRem = timerTotal;
+    let timerRunning = false;
+    let isInfinite = false;
+
+    const timerDisplay = document.getElementById('timerDisplay');
+    const timerToggleBtn = document.getElementById('timerToggleBtn');
+    const timerBtnText = document.getElementById('timerBtnText');
+    const timerResetBtn = document.getElementById('timerResetBtn');
+    const timerPills = document.querySelectorAll('.timer-pill');
+
+    function fmtTime(s) {
+      if (isInfinite) return "∞ Flow";
+      const m = Math.floor(s / 60).toString().padStart(2, '0');
+      const sec = (s % 60).toString().padStart(2, '0');
+      return `${m}:${sec}`;
+    }
+
+    function toggleTimer() {
+      if (timerRunning) {
+        clearInterval(timerInt);
+        timerRunning = false;
+        timerBtnText.innerText = 'Resume Session';
+      } else {
+        if (!engine.isPlaying) engine.play();
+        timerRunning = true;
+        timerBtnText.innerText = 'Pause Session';
+
+        timerInt = setInterval(() => {
+          if (!isInfinite) {
+            timerRem--;
+            if (timerRem <= 0) {
+              clearInterval(timerInt);
+              timerRunning = false;
+              timerRem = 0;
+              timerBtnText.innerText = 'Start Session';
+              playBellChime();
+              alert("🎉 Focus session completed! Outstanding deep work accomplished.");
+            }
+          }
+          timerDisplay.innerText = fmtTime(timerRem);
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerInt);
+      timerRunning = false;
+      timerRem = timerTotal;
+      timerBtnText.innerText = 'Start Session';
+      timerDisplay.innerText = fmtTime(timerRem);
+    }
+
+    timerToggleBtn.addEventListener('click', toggleTimer);
+    timerResetBtn.addEventListener('click', resetTimer);
+
+    timerPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        timerPills.forEach(p => {
+          p.classList.remove('active', 'bg-purple-600', 'text-white');
+          p.classList.add('bg-white/[0.05]', 'text-slate-300');
+        });
+        pill.classList.add('active', 'bg-purple-600', 'text-white');
+        pill.classList.remove('bg-white/[0.05]', 'text-slate-300');
+
+        const mins = parseInt(pill.getAttribute('data-mins'), 10);
+        if (mins === 0) {
+          isInfinite = true;
+          timerTotal = 0;
+          timerRem = 0;
+        } else {
+          isInfinite = false;
+          timerTotal = mins * 60;
+          timerRem = timerTotal;
+        }
+        resetTimer();
+      });
+    });
+
+    function playBellChime() {
+      if (!engine.ctx) return;
+      const osc = engine.ctx.createOscillator();
+      const gain = engine.ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(528, engine.ctx.currentTime);
+      gain.gain.setValueAtTime(0.35, engine.ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, engine.ctx.currentTime + 3);
+      osc.connect(gain);
+      gain.connect(engine.ctx.destination);
+      osc.start();
+      osc.stop(engine.ctx.currentTime + 3);
+    }
+
+    /* ==========================================
+       ZEN MODE (DISTRACTION FREE)
+    ========================================== */
+    const zenModeBtn = document.getElementById('zenModeBtn');
+    let isZen = false;
+
+    zenModeBtn.addEventListener('click', () => {
+      isZen = !isZen;
+      if (isZen) {
+        document.body.requestFullscreen().catch(() => {});
+        zenModeBtn.innerHTML = `<span>Exit Zen</span>`;
+      } else {
+        if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+        zenModeBtn.innerHTML = `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg><span class="hidden sm:inline">Zen Mode</span>`;
+      }
+    });
+
+    // Spacebar to play/pause
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && e.target === document.body) {
+        e.preventDefault();
+        if (!engine.isPlaying) engine.play();
+        else engine.pause();
+      }
+    });
+  </script>
+</body>
+</html>
